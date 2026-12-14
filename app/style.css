@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  font:
+    16px Arial,
+    sans-serif;
+}
+main {
+  width: min(1160px, 92%);
+  margin: auto;
+  min-height: 100vh;
+}
+.dark {
+  background: #151516;
+  color: white;
+  --card: #302f31;
+  --line: #49494a;
+  --ink: #151516;
+  --solid: white;
+}
+header {
+  height: 78px;
+}
+a,
+button,
+label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: 0.2s;
+}
+svg {
+  width: 20px;
+  height: 20px;
+}
+button:hover,
+a:hover {
+  opacity: 0.75;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.logo {
+  font-weight: 900;
+  font-size: 29px;
+  letter-spacing: -2px;
+}
+.logo svg {
+  color: #fa5123;
+  width: 31px;
+  height: 31px;
+  stroke-width: 3;
+}
+.bag,
+.cta,
+.filters button[aria-pressed="true"] {
+  background: var(--solid, #181818);
+  color: var(--ink, white);
+  border-radius: 32px;
+  padding: 11px 17px;
+}
+.hero {
+  background: linear-gradient(110deg, #ffe7ca, #ff9866 70%, #fc632e);
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  color: #1c1715;
+  isolation: isolate;
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: -30% -4% auto auto;
+  border-radius: 50%;
+  width: 55%;
+  aspect-ratio: 1;
+  background: #ffffff26;
+  z-index: -1;
+}
+.hero div {
+  padding: 6%;
+}
+.hero img {
+  position: absolute;
+  width: 53%;
+  height: 110%;
+  top: -7%;
+  right: 0;
+  transform: rotate(-9deg);
+  z-index: -1;
+}
+h1 {
+  font-size: clamp(55px, 8vw, 115px);
+  font-weight: bold;
+  letter-spacing: -0.08em;
+  line-height: 1.05;
+  margin-top: 18px;
+}
+h1 span {
+  color: #f8480b;
+}
+p {
+  margin: 18px 0;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cta {
+  padding: 15px 23px;
+  gap: 16px;
+  font-weight: bold;
+}
+.hero .cta {
+  background: #161515;
+  color: white;
+  margin-top: 14px;
+}
+h2 {
+  font-weight: 700;
+  font-size: clamp(26px, 3vw, 38px);
+  letter-spacing: -0.055em;
+  margin: 26px 0;
+}
+.toolbar {
+  margin-top: 16px;
+}
+label,
+.row input,
+.filters button {
+  border: 1px solid var(--line, #dedede);
+  padding: 11px 16px;
+  border-radius: 28px;
+}
+input {
+  background: transparent;
+  min-width: 0;
+}
+.filters {
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+.image {
+  background: var(--card, #f3f3f1);
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+}
+.image a {
+  width: 100%;
+  opacity: 1;
+}
+.image img {
+  width: 100%;
+  padding: 7%;
+  transition: transform 0.4s;
+}
+.image:hover img {
+  transform: scale(1.06);
+}
+.image button {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: var(--ink, white);
+  padding: 9px;
+  border-radius: 50%;
+}
+button[aria-pressed="true"] {
+  color: #fa5123;
+}
+small {
+  font: 12px monospace;
+  letter-spacing: 0.06em;
+}
+article small {
+  display: block;
+  margin: 7px 0 18px;
+  opacity: 0.72;
+}
+.row,
+footer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line, #ddd);
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.row strong {
+  margin-right: auto;
+}
+.back {
+  margin: 15px 0 30px;
+}
+footer {
+  margin-top: 56px;
+  font-size: 14px;
+}
+.notice {
+  padding: 14px;
+  background: #ffe8ce;
+  color: #252019;
+  border-radius: 12px;
+}
+@media (max-width: 740px) {
+  header {
+    gap: 10px !important;
+    font-size: 14px;
+  }
+  .logo {
+    font-size: 22px;
+  }
+  .bag {
+    padding: 9px;
+  }
+  .hero div {
+    padding: 25px 20px 240px;
+  }
+  .hero img {
+    width: 100%;
+    height: 245px;
+    top: auto;
+    bottom: 0;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 9px 0;
+  }
+  .hero .cta {
+    padding: 11px 16px;
+    font-size: 14px;
+  }
+  .toolbar h2 {
+    margin: 12px 0 0;
+  }
+  label {
+    width: 100%;
+  }
+  .filters {
+    margin: 15px 0;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .filters button {
+    padding: 9px;
+  }
+  .image button {
+    padding: 6px;
+    top: 4px;
+    right: 4px;
+  }
+  .image img {
+    padding: 16% 4% 4%;
+  }
+  article {
+    font-size: 13px;
+  }
+  .row img {
+    width: 48px;
+  }
+  .row {
+    gap: 8px;
+    font-size: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
